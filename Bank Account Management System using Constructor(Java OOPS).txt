@@ -1,0 +1,104 @@
+import java.util.Scanner;
+
+// BankAccount class
+class BankAccount {
+
+    // Private data members
+    private String accNum;
+    private String name;
+    private String mobileNo;
+    private String email;
+    private String bankName;
+    private String branchName;
+    private String ifscCode;
+    private double balance;
+
+    // Constructor
+    public BankAccount(String accNum, String name, String mobileNo, String email,
+                       String bankName, String branchName, String ifscCode, double balance) {
+        this.accNum = accNum;
+        this.name = name;
+        this.mobileNo = mobileNo;
+        this.email = email;
+        this.bankName = bankName;
+        this.branchName = branchName;
+        this.ifscCode = ifscCode;
+        this.balance = balance;
+    }
+
+    // Display method
+    public void display() {
+        System.out.println("\n----- Account Details -----");
+        System.out.println("Account Number : " + accNum);
+        System.out.println("Account Holder : " + name);
+        System.out.println("Mobile Number  : " + mobileNo);
+        System.out.println("Email ID       : " + email);
+        System.out.println("Bank Name      : " + bankName);
+        System.out.println("Branch Name    : " + branchName);
+        System.out.println("IFSC Code      : " + ifscCode);
+        System.out.printf("Balance        : $%.2f\n", balance);
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid Deposit Amount");
+        } else {
+            balance += amount;
+            System.out.printf("Deposit Successful. Updated Balance: $%.2f\n", balance);
+        }
+    }
+
+    // Withdrawal method
+    public void withdraw(double amount) {
+        if (amount <= 0 || amount > balance) {
+            System.out.println("Invalid Withdrawal Amount");
+        } else {
+            balance -= amount;
+            System.out.printf("Withdrawal Successful. Updated Balance: $%.2f\n", balance);
+        }
+    }
+}
+
+// Main class
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Taking input
+        String accNum = sc.nextLine();
+        String name = sc.nextLine();
+        String mobileNo = sc.nextLine();
+        String email = sc.nextLine();
+        String bankName = sc.nextLine();
+        String branchName = sc.nextLine();
+        String ifscCode = sc.nextLine();
+        double balance = sc.nextDouble();
+
+        // Create object using constructor
+        BankAccount account = new BankAccount(
+                accNum, name, mobileNo, email,
+                bankName, branchName, ifscCode, balance
+        );
+
+        // Display details
+        account.display();
+
+        // Deposit
+        System.out.println("\nEnter deposit amount:");
+        double depositAmount = sc.nextDouble();
+        account.deposit(depositAmount);
+
+        // Withdrawal
+        System.out.println("\nEnter withdrawal amount:");
+        double withdrawAmount = sc.nextDouble();
+        account.withdraw(withdrawAmount);
+
+        // Final details
+        account.display();
+
+        sc.close();
+    }
+}

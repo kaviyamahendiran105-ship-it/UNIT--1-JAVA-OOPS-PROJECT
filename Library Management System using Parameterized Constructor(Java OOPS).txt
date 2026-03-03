@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+// Book Class
+class Book {
+
+    String bookId;
+    String bookName;
+    String author;
+    String category;
+    int year;
+    String availability;
+
+    // Parameterized Constructor
+    Book(String bookId, String bookName, String author,
+         String category, int year, String availability) {
+
+        this.bookId = bookId;
+        this.bookName = bookName;
+        this.author = author;
+        this.category = category;
+        this.year = year;
+        this.availability = availability;
+    }
+
+    // Display Method
+    void display() {
+        System.out.println("\n----- Book Details -----");
+        System.out.println("Book ID      : " + bookId);
+        System.out.println("Book Name    : " + bookName);
+        System.out.println("Author       : " + author);
+        System.out.println("Category     : " + category);
+        System.out.println("Year         : " + year);
+        System.out.println("Availability : " + availability);
+    }
+}
+
+// Main Class
+public class Solution {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("----- Library Management System -----");
+
+        System.out.print("Enter number of books: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // Consume newline
+
+        Book[] books = new Book[n];
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.println("\nEnter details of Book " + (i + 1));
+
+            System.out.print("Book ID: ");
+            String bookId = sc.nextLine();
+
+            System.out.print("Book Name: ");
+            String bookName = sc.nextLine();
+
+            System.out.print("Author: ");
+            String author = sc.nextLine();
+
+            System.out.print("Category: ");
+            String category = sc.nextLine();
+
+            System.out.print("Year: ");
+            int year = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Availability (Available/Not Available): ");
+            String availability = sc.nextLine();
+
+            // Object creation
+            books[i] = new Book(bookId, bookName, author,
+                                category, year, availability);
+        }
+
+        // Display all books
+        System.out.println("\n===== Library Records =====");
+
+        for (int i = 0; i < n; i++) {
+            books[i].display();
+        }
+
+        sc.close();
+    }
+}

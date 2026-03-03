@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+// Student class
+class Student {
+
+    String name;
+    String department;
+    int year;
+    int age;
+    String email;
+    long phone;
+
+    // Constructor
+    Student(String name, String department, int year,
+            int age, String email, long phone) {
+
+        this.name = name;
+        this.department = department;
+        this.year = year;
+        this.age = age;
+        this.email = email;
+        this.phone = phone;
+    }
+
+    // Display method
+    void display() {
+        System.out.println("Name       : " + name);
+        System.out.println("Department : " + department);
+        System.out.println("Year       : " + year);
+        System.out.println("Age        : " + age);
+        System.out.println("Email      : " + email);
+        System.out.println("Phone      : " + phone);
+        System.out.println("----------------------------");
+    }
+}
+
+// Main class
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter number of students:");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        Student[] students = new Student[n];
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.println("\nEnter details of Student " + (i + 1));
+
+            String name = sc.nextLine();
+            String department = sc.nextLine();
+            int year = Integer.parseInt(sc.nextLine());
+            int age = Integer.parseInt(sc.nextLine());
+            String email = sc.nextLine();
+            long phone = Long.parseLong(sc.nextLine());
+
+            students[i] = new Student(name, department, year, age, email, phone);
+        }
+
+        System.out.println("\n----- Student Management System -----");
+
+        for (int i = 0; i < n; i++) {
+            students[i].display();
+        }
+
+        sc.close();
+    }
+}
